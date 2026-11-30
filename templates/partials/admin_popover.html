@@ -1,0 +1,118 @@
+{% if not (session.get('rol') == 'ADMINISTRADOR' and session.get('nivel_acceso') == 'Total') %}
+<div id="admin-login-popover" style="display: none; position: fixed; top: 68px; right: 20px; width: 310px; z-index: 2000; background: #171411; border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 10px; padding: 16px; box-shadow: 0 16px 36px rgba(0,0,0,0.72); color: #f3ede2; font-family: 'DM Sans', sans-serif;">
+  <div style="display: flex; align-items: center; justify-content: flex-end; gap: 6px; color: #d4af37; font-size: 0.9rem; font-weight: 500; margin-bottom: 12px;">
+    <i class="fa-solid fa-key" style="font-size: 0.8rem;"></i>
+    <span>Solo personal autorizado</span>
+  </div>
+
+  <div id="popover-error-msg" style="display: none; background: rgba(217, 83, 79, 0.16); border: 1px solid rgba(217, 83, 79, 0.45); color: #f28b82; padding: 8px 10px; border-radius: 6px; font-size: 0.82rem; margin-bottom: 12px;">
+    Credenciales inválidas.
+  </div>
+
+  <form method="POST" action="/login-admin" autocomplete="off">
+    <input type="hidden" name="desde_popover" value="1">
+    <input type="hidden" name="origen" id="popover-origen" value="">
+    <input type="hidden" name="next" value="/">
+
+    <div style="margin-bottom: 12px;">
+      <label for="pop-usuario" style="display: block; font-size: 0.85rem; color: #e2d9c8; margin-bottom: 6px;">
+        Usuario:
+      </label>
+      <input type="text" id="pop-usuario" name="usuario" required autocomplete="off" 
+             style="width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 6px; border: 1px solid #3a3126; background: #110e0c; color: #fff; font-size: 0.9rem; outline: none;">
+    </div>
+
+    <div style="margin-bottom: 16px;">
+      <label for="pop-contrasena" style="display: block; font-size: 0.85rem; color: #e2d9c8; margin-bottom: 6px;">
+        Contraseña:
+      </label>
+      <div style="display: flex; border: 1px solid #3a3126; border-radius: 6px; overflow: hidden; background: #110e0c;">
+        <input type="password" id="pop-contrasena" name="contrasena" required autocomplete="new-password"
+               style="flex: 1; min-width: 0; padding: 8px 10px; border: none; background: transparent; color: #fff; font-size: 0.9rem; outline: none;">
+        <button type="button" id="btn-toggle-pass" onclick="togglePasswordVisibility()"
+                style="padding: 0 10px; background: #241e18; color: #e2d9c8; border: none; border-left: 1px solid #3a3126; font-size: 0.8rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;">
+          <i class="fa-regular fa-eye" id="icono-ojo"></i>
+          <span id="texto-show">Show</span>
+        </button>
+      </div>
+    </div>
+
+    <button type="submit"
+            style="width: 100%; padding: 9px 12px; border: none; border-radius: 6px; background: #d4af37; color: #14110f; font-weight: 600; font-size: 0.92rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;">
+      <i class="fa-solid fa-lock"></i>
+      <span>Log in</span>
+    </button>
+  </form>
+</div>
+
+<script>
+  function toggleAdminPopover(e) {
+    e.preventDefault();
+    const pop = document.getElementById("admin-login-popover");
+    const origenInput = document.getElementById("popover-origen");
+    if (!pop) return;
+
+    const isOpen = pop.style.display === "block";
+    pop.style.display = isOpen ? "none" : "block";
+
+    if (!isOpen) {
+      if (origenInput) {
+        origenInput.value = window.location.pathname;
+      }
+      setTimeout(() => {
+        const u = document.getElementById("pop-usuario");
+        if (u) u.focus();
+      }, 40);
+    }
+  }
+
+  function togglePasswordVisibility() {
+    const input = document.getElementById("pop-contrasena");
+    const icon = document.getElementById("icono-ojo");
+    const text = document.getElementById("texto-show");
+    if (!input) return;
+
+    if (input.type === "password") {
+      input.type = "text";
+      if (icon) icon.className = "fa-regular fa-eye-slash";
+      if (text) text.textContent = "Hide";
+    } else {
+      input.type = "password";
+      if (icon) icon.className = "fa-regular fa-eye";
+      if (text) text.textContent = "Show";
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    const pop = document.getElementById("admin-login-popover");
+    const btn = document.getElementById("btn-admin-popover");
+    if (!pop || pop.style.display !== "block") return;
+    if (!pop.contains(e.target) && (!btn || !btn.contains(e.target))) {
+      pop.style.display = "none";
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      const pop = document.getElementById("admin-login-popover");
+      if (pop) pop.style.display = "none";
+    }
+  });
+
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("login_error") === "1") {
+      const pop = document.getElementById("admin-login-popover");
+      const err = document.getElementById("popover-error-msg");
+      if (pop) pop.style.display = "block";
+      if (err) err.style.display = "block";
+
+      // Limpia ?login_error=1 de la URL sin recargar la página
+      params.delete("login_error");
+      const nuevaQuery = params.toString();
+      const nuevaUrl = window.location.pathname + (nuevaQuery ? "?" + nuevaQuery : "");
+      window.history.replaceState({}, "", nuevaUrl);
+    }
+  })();
+</script>
+{% endif %}

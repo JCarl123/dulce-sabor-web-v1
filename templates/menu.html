@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menú — Panadería y Pastelería Dulce Sabor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"
+  integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
+  crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="./static/css/estilo.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       SECCIÓN NAVBAR
+  ════════════════════════════════════════ -->
+  <section id="inicio">
+    {% include 'partials/navbar.html' %}
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       GRID / CATÁLOGO DE PRODUCTOS
+  ════════════════════════════════════════ -->
+  <main style="max-width: 1100px; margin: 0 auto; padding: 7.5rem 1.5rem 3rem;">
+    <div class="sucursal-header" style="margin-bottom: 3rem;">
+      <h2 class="sucursal-title">Menú <em>Dulce Sabor</em></h2>
+      <p class="sucursal-subtitle">Consulta la disponibilidad actual y precios de nuestros productos horneados al día</p>
+    </div>
+
+    <div class="sucursal-grid">
+
+      {% if productos %}
+      {% for prod in productos %}
+      <article class="suc-card">
+        <div class="suc-card-img" style="height: 180px; background: rgba(212, 175, 55, 0.08); display: flex; align-items: center; justify-content: center;">
+          <i class="fa-solid fa-cookie-bite" style="font-size: 3.5rem; color: var(--gold-400, #d4af37);"></i>
+          <div class="suc-card-badge">Bs. {{ "%.2f"|format(prod[2]) }}</div>
+        </div>
+        <div class="suc-card-body">
+          <h3 class="suc-card-name">{{ prod[1] }}</h3>
+          <address class="suc-card-addr" style="font-style: normal;">
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            Categoría: <strong>{{ prod[4] if prod|length > 4 else 'General' }}</strong>
+          </address>
+          <p class="suc-card-phone" style="margin-top: 8px;">
+            <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+            Stock disponible: <strong>{{ prod[3] }} unidades</strong>
+          </p>
+        </div>
+        <div class="suc-card-footer">
+          <span class="suc-hours"><i class="fa-solid fa-check-circle" style="color: #4CAF50;"></i> Disponible</span>
+          <button class="btn-gold" style="padding: 6px 14px; font-size: 0.85rem;">
+            <i class="fa-solid fa-cart-plus"></i> Pedir
+          </button>
+        </div>
+      </article>
+      {% endfor %}
+      {% else %}
+      <p class="sucursal-subtitle">No hay productos registrados en este momento.</p>
+      {% endif %}
+
+    </div>
+
+  </main>
+  <script src="./static/js/scripts.js"></script>
+  {% include 'partials/admin_popover.html' %}
+</body>
+</html>

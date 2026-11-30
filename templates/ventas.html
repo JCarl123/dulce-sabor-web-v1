@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Ventas — Panadería y Pastelería Dulce Sabor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"
+        integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="./static/css/estilo.css">
+  <link rel="stylesheet" href="./static/css/nav-mobile-fix.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       HEADER Y NAVBAR
+  ════════════════════════════════════════ -->
+  <section id="inicio">
+    {% include 'partials/navbar.html' %}
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       CONTENIDO PRINCIPAL: LISTA DE VENTAS
+  ════════════════════════════════════════ -->
+  <main style="max-width: 1100px; margin: 0 auto; padding: 7.5rem 1.5rem 3rem;">
+    <div class="sucursal-header" style="margin-bottom: 2.5rem;">
+      <h2 class="sucursal-title">Registro de <em>Ventas</em></h2>
+    </div>
+
+    {% if ventas %}
+      {% for v in ventas %}
+      <article class="suc-card" style="margin-bottom: 2rem; width: 100%;">
+        <div style="padding: 1.5rem; background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid rgba(212, 175, 55, 0.2); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+          <div>
+            <h3 style="font-size: 1.25rem; color: #d4af37; margin-bottom: 0.3rem;">
+              <i class="fa-solid fa-receipt"></i> Venta #{{ v.id_venta }}
+            </h3>
+            <p style="font-size: 0.9rem; color: #ccc;">
+              <i class="fa-solid fa-user"></i> <strong>Cliente:</strong> {{ v.cliente }} &nbsp;|&nbsp;
+              <i class="fa-solid fa-user-tie"></i> <strong>Atendido por:</strong> {{ v.cajero }}
+            </p>
+          </div>
+          <div style="text-align: right;">
+            <p style="font-size: 0.9rem; color: #ccc;">
+              <i class="fa-solid fa-calendar-day"></i> {{ v.fecha }} &nbsp;|&nbsp;
+              <i class="fa-solid fa-wallet"></i> {{ v.metodo_pago }}
+            </p>
+            <span class="suc-card-badge" style="position: static; display: inline-block; margin-top: 0.4rem;">
+              Total: Bs. {{ "%.2f"|format(v.total) }}
+            </span>
+          </div>
+        </div>
+
+        <!-- TABLA DE DETALLES DE ESTA VENTA -->
+        <div style="padding: 1.2rem; overflow-x: auto;">
+          <h4 style="font-size: 0.95rem; color: #d4af37; margin-bottom: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">
+            <i class="fa-solid fa-list-check"></i> Detalle de la Venta
+          </h4>
+          <table class="doc-table" style="width: 100%;">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th style="text-align: center;">Cantidad</th>
+                <th style="text-align: right;">Precio Unitario</th>
+                <th style="text-align: right;">Subtotal</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for d in v.detalles %}
+              <tr>
+                <td><strong>{{ d[1] }}</strong></td>
+                <td style="text-align: center;">{{ d[2] }}</td>
+                <td style="text-align: right;">Bs. {{ "%.2f"|format(d[3]) }}</td>
+                <td style="text-align: right; color: #d4af37;">Bs. {{ "%.2f"|format(d[4]) }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </article>
+      {% endfor %}
+    {% else %}
+      <div style="text-align: center; padding: 3rem; background: rgba(255, 255, 255, 0.02); border-radius: 8px;">
+        <i class="fa-solid fa-folder-open" style="font-size: 3rem; color: #d4af37; margin-bottom: 1rem;"></i>
+        <p style="font-size: 1.1rem; color: #ccc;">No se encontraron ventas registradas en la base de datos.</p>
+      </div>
+    {% endif %}
+
+  </main>
+
+  <script src="./static/js/scripts.js"></script>
+  {% include 'partials/admin_popover.html' %}
+</body>
+</html>

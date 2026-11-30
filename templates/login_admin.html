@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso Administrador — Panadería y Pastelería Dulce Sabor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="./static/css/estilo.css">
+  <link rel="stylesheet" href="./static/css/nav-mobile-fix.css">
+</head>
+<body>
+  <main style="max-width: 440px; margin: 0 auto; padding: 6rem 1.5rem 3rem;">
+    <article class="suc-card" style="width: 100%; padding: 2rem;">
+      <div class="sucursal-header" style="margin-bottom: 1.5rem;">
+        <div class="section-eyebrow">Gestión Interna</div>
+        <h2 class="sucursal-title" style="font-size: 1.8rem;">Acceso <em>Administrador</em></h2>
+      </div>
+
+      {% if error %}
+        <p style="color: #e57373; margin-bottom: 1rem; font-size: 0.95rem;">{{ error }}</p>
+      {% endif %}
+
+      <form method="POST">
+        <input type="hidden" name="next" value="{{ next }}">
+
+        <div style="margin-bottom: 1rem;">
+          <label for="usuario" style="display: block; margin-bottom: 0.4rem; color: #ddd;">Usuario</label>
+          <input type="text" id="usuario" name="usuario" required autocomplete="username"
+                 style="width: 100%; padding: 0.7rem; border-radius: 6px; border: 1px solid rgba(212,175,55,0.35); background: rgba(0,0,0,0.25); color: #fff;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <label for="contrasena" style="display: block; margin-bottom: 0.4rem; color: #ddd;">Contraseña</label>
+          <input type="password" id="contrasena" name="contrasena" required autocomplete="current-password"
+                 style="width: 100%; padding: 0.7rem; border-radius: 6px; border: 1px solid rgba(212,175,55,0.35); background: rgba(0,0,0,0.25); color: #fff;">
+        </div>
+
+        <button type="submit" class="btn-gold" style="width: 100%; cursor: pointer;">
+          <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión
+        </button>
+      </form>
+
+      <div style="margin-top: 1.25rem; text-align: center;">
+        <a href="/" style="color: #d4af37; font-size: 0.9rem; text-decoration: none;">
+          <i class="fa-solid fa-arrow-left"></i> Volver al Inicio
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <script src="./static/js/script.js"></script>
+  <script src="./static/js/nav-dropdown-fix.js"></script>
+</body>
+</html>

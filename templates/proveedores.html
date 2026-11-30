@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Proveedores — Panadería y Pastelería Dulce Sabor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="./static/css/estilo.css">
+</head>
+<body>
+
+  <!-- HEADER Y NAVBAR -->
+  <section id="inicio">
+    {% include 'partials/navbar.html' %}
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main style="max-width: 1100px; margin: 0 auto; padding: 7.5rem 1.5rem 3rem;">
+    <div class="sucursal-header" style="margin-bottom: 2.5rem;">
+      <h2 class="sucursal-title">Lista de <em>Proveedores</em></h2>
+    </div>
+
+    {% if proveedores %}
+    <article class="suc-card" style="width: 100%; padding: 1.5rem;">
+      <div style="overflow-x: auto;">
+        <table class="doc-table" style="width: 100%;">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Razón Social</th>
+              <th>Teléfono</th>
+              <th>Dirección</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in proveedores %}
+            <tr>
+              <td><strong>#{{ p.id_proveedor }}</strong></td>
+              <td><strong style="color: #d4af37;">{{ p.razon_social }}</strong></td>
+              <td><i class="fa-solid fa-phone" style="color: #81c784; margin-right: 5px;"></i> {{ p.telefono }}</td>
+              <td style="color: #ccc;"><i class="fa-solid fa-location-dot" style="color: #e57373; margin-right: 5px;"></i> {{ p.direccion }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </article>
+    {% else %}
+    <div style="text-align: center; padding: 3rem; background: rgba(255, 255, 255, 0.02); border-radius: 8px;">
+      <i class="fa-solid fa-truck-slash" style="font-size: 3rem; color: #d4af37; margin-bottom: 1rem;"></i>
+      <p style="font-size: 1.1rem; color: #ccc;">No se encontraron proveedores registrados en la base de datos.</p>
+    </div>
+    {% endif %}
+  </main>
+
+  
+  <script src="./static/js/scripts.js"></script>
+  {% include 'partials/admin_popover.html' %}
+</body>
+</html>

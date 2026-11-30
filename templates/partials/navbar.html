@@ -1,0 +1,142 @@
+<header id="main-header">
+  <div class="contenido-header">
+
+    <div class="logo">
+      <h1>PANADERIA Y PASTELERIA DULCE SABOR</h1>
+    </div>
+
+    <!-- ══ NAV ESTÁNDAR ══ -->
+    <nav id="nav">
+      <ul>
+        <li>
+          <a href="{{ url_for('home') }}" {% if request.path == '/' %}class="active"{% endif %}>
+            <i class="fa-solid fa-house"></i> <span>Inicio</span>
+          </a>
+        </li>
+
+        <li class="dropdown nav-dropdown-wrapper {% if request.path == '/informe.html' %}active{% endif %}">
+  <a href="/informe.html"
+     class="dropdown-toggle nav-dropdown-trigger {% if request.path == '/informe.html' %}active{% endif %}">
+    <i class="fa-solid fa-book-open"></i>
+    <span>Informe</span>
+    <i class="fa-solid fa-chevron-down dropdown-arrow nav-caret"></i>
+  </a>
+
+  <ul class="dropdown-menu nav-dropdown-menu" role="menu">
+    <li>
+      <a href="/informe.html#generalidades" class="nav-dropdown-item" role="menuitem">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>I. Generalidades</span>
+      </a>
+    </li>
+    <li>
+      <a href="/informe.html#marco-teorico" class="nav-dropdown-item" role="menuitem">
+        <i class="fa-solid fa-flask"></i>
+        <span>Marco Teórico</span>
+      </a>
+    </li>
+    <li>
+      <a href="/informe.html#modelo-ambiental" class="nav-dropdown-item" role="menuitem">
+        <i class="fa-solid fa-earth-americas"></i>
+        <span>Modelo Ambiental</span>
+      </a>
+    </li>
+    <li>
+      <a href="/informe.html#modelo-comportamiento" class="nav-dropdown-item" role="menuitem">
+        <i class="fa-solid fa-sitemap"></i>
+        <span>Modelo de Comportamiento</span>
+      </a>
+    </li>
+    <li>
+      <a href="/informe.html#modelo-objetos" class="nav-dropdown-item" role="menuitem">
+        <i class="fa-solid fa-diagram-project"></i>
+        <span>Modelo OO</span>
+      </a>
+    </li>
+  </ul>
+</li>
+
+        <li>
+          <a href="/menu.html" {% if request.path == '/menu.html' %}class="active"{% endif %}>
+            <i class="fa-solid fa-cake-candles"></i> <span>Menú</span>
+          </a>
+        </li>
+
+        {% if session.get('rol') == 'ADMINISTRADOR' and session.get('nivel_acceso') == 'Total' %}
+          {% set rutas_operaciones = ['/ventas.html', '/compras.html', '/movimientos.html', '/clientes.html', '/proveedores.html'] %}
+          <li class="nav-dropdown-wrapper">
+            <a href="#"
+               id="btn-operaciones-menu"
+               class="nav-dropdown-trigger {% if request.path in rutas_operaciones %}active{% endif %}"
+               onclick="toggleOperacionesDropdown(event)"
+               aria-expanded="false"
+               aria-controls="operaciones-dropdown">
+              <i class="fa-solid fa-briefcase"></i>
+              <span>Operaciones</span>
+              <i class="fa-solid fa-chevron-down nav-caret"></i>
+            </a>
+
+            <div id="operaciones-dropdown" class="nav-dropdown-menu" role="menu">
+              <a href="/ventas.html" class="nav-dropdown-item {% if request.path == '/ventas.html' %}active{% endif %}" role="menuitem">
+                <i class="fa-solid fa-receipt"></i> <span>Ventas</span>
+              </a>
+              <a href="/compras.html" class="nav-dropdown-item {% if request.path == '/compras.html' %}active{% endif %}" role="menuitem">
+                <i class="fa-solid fa-truck-ramp-box"></i> <span>Compras</span>
+              </a>
+              <a href="/movimientos.html" class="nav-dropdown-item {% if request.path == '/movimientos.html' %}active{% endif %}" role="menuitem">
+                <i class="fa-solid fa-arrows-rotate"></i> <span>Inventario</span>
+              </a>
+              <a href="/clientes.html" class="nav-dropdown-item {% if request.path == '/clientes.html' %}active{% endif %}" role="menuitem">
+                <i class="fa-solid fa-users"></i> <span>Clientes</span>
+              </a>
+              <a href="/proveedores.html" class="nav-dropdown-item {% if request.path == '/proveedores.html' %}active{% endif %}" role="menuitem">
+                <i class="fa-solid fa-truck-field"></i> <span>Proveedores</span>
+              </a>
+            </div>
+          </li>
+
+          <li class="user-menu-wrapper">
+            <a href="#" id="btn-user-menu" class="user-menu-trigger" onclick="toggleUserDropdown(event)" aria-expanded="false" aria-controls="user-dropdown">
+              <span class="user-avatar-badge">{{ (session.get('nombre_admin') or session.get('usuario') or 'A')[0] }}</span>
+              <span>{{ session.get('usuario') or 'Admin' }}</span>
+              <i class="fa-solid fa-chevron-down" style="font-size: 0.72rem;"></i>
+            </a>
+
+            <div id="user-dropdown" class="user-dropdown-card" role="menu">
+              <div class="user-dropdown-header">
+                <div class="user-dropdown-avatar">
+                  {{ (session.get('nombre_admin') or session.get('usuario') or 'A')[0] }}
+                </div>
+                <div>
+                  <div class="user-dropdown-name">{{ session.get('nombre_admin') or session.get('usuario') }}</div>
+                  <div class="user-dropdown-meta">@{{ session.get('usuario') }}</div>
+                </div>
+              </div>
+
+              <div class="user-dropdown-role">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>{{ session.get('rol') }} · Acceso {{ session.get('nivel_acceso') }}</span>
+              </div>
+
+              <a href="/logout" class="user-dropdown-logout" role="menuitem">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Cerrar sesión</span>
+              </a>
+            </div>
+          </li>
+        {% else %}
+          <li style="position: relative;">
+            <a href="#" id="btn-admin-popover" onclick="toggleAdminPopover(event)">
+              <i class="fa-solid fa-key"></i> <span>Admin</span>
+            </a>
+          </li>
+        {% endif %}
+      </ul>
+    </nav>
+
+    <div class="nav-responsive" id="bar" onclick="mostrarOcultarMenu()" aria-label="Menú">
+      <i class="fa-solid fa-bars"></i>
+    </div>
+
+  </div>
+</header>
