@@ -1297,11 +1297,7 @@ ul, ol {
   .hero-stats { display: none; }
   .phone-frame { width: 150px; }
 }
-/* =====================================================
-   SALTEÑERÍA CHIKIS — Addon CSS: Vista de Informe
-   Añadir al FINAL de estilo.css
-   Versión: 1.0 · Fase 4 · Informe Técnico
-   ===================================================== */
+
 
 
 /* ══════════════════════════════════════════
@@ -3276,10 +3272,7 @@ section#inicio {
   .informe-autor-chip { font-size: 0.72rem; }
   .hero-informe-cta { max-width: 100%; }
 }
-/*```[cite: 9]
 
-Aplica esto, recarga con `Ctrl + F5` y dime cómo se ve tanto el botón **Informe** 
-como su submenú desplegable[cite: 7, 8, 9].*/
 
 /**/
 /* Abrir submenú al pasar el cursor o mediante clase .open */

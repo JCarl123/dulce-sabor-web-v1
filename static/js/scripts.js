@@ -205,11 +205,8 @@ function generarBoleta() {
             return;
         }
 
-        doc.setFontSize(22);
-        doc.text("SALTEÑERIA CHIKIS", 105, 20, { align: "center" });
-
         doc.setFontSize(14);
-        doc.text("BOLETA DE VENTA", 105, 30, { align: "center" });
+        doc.text("BOLETA DE VENTA", 105, 25, { align: "center" });
 
         doc.setFontSize(12);
         doc.text("Fecha: " + new Date().toLocaleDateString(), 20, 40);
@@ -237,7 +234,7 @@ function generarBoleta() {
         doc.text("¡Gracias por su compra!", 105, y + 35, { align: "center" });
         doc.text("Teléfono: 78073688", 105, y + 45, { align: "center" });
 
-        doc.save("boleta-saltenas-chikis.pdf");
+        doc.save("boleta-venta.pdf");
     } catch (error) {
         console.error("Error al generar la boleta:", error);
         alert("Hubo un error al generar la boleta. Por favor, intente nuevamente. Error: " + error.message);
