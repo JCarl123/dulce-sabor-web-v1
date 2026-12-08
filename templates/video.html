@@ -8,178 +8,178 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"
-        integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
-        crossorigin="anonymous" referrerpolicy="no-referrer">
+  integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
+  crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
 </head>
 <body>
 
   <div class="doc-progress-bar" id="docProgressBar" role="progressbar"
-       aria-label="Progreso de lectura" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-    <div class="doc-progress-bar__fill" id="docProgressFill"></div>
-  </div>
-
-  <section id="inicio">
-    {% include 'partials/navbar.html' %}
-  </section>
-
-  <div class="informe-hero">
-    <div class="informe-hero__glow" aria-hidden="true"></div>
-    <div class="informe-hero__content">
-      <div class="informe-hero__kicker">
-        <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
-        Videotutorial · Duración: 15 a 20 minutos · UMSA · 2026
-      </div>
-      <h1 class="informe-hero__title">
-        Video Tutorial —<br>
-        <em>Diagramas UML</em> para Dulce Sabor
-      </h1>
-      <p class="informe-hero__sub">
-        Cómo realizar el Diagrama de Clases y el Diagrama de Casos de Uso y qué herramientas se utilizaron
-      </p>
-      <div class="informe-hero__meta">
-        <span class="informe-meta-pill">
-          <i class="fa-solid fa-clock"></i>
-          15 – 20 min
-        </span>
-        <span class="informe-meta-pill">
-          <i class="fa-solid fa-diagram-project"></i>
-          Diagrama de Clases
-        </span>
-        <span class="informe-meta-pill">
-          <i class="fa-solid fa-users-gear"></i>
-          Diagrama de Casos de Uso
-        </span>
-      </div>
-    </div>
-  </div>
-
-  <div class="doc-layout">
-
-    <!-- ── SIDEBAR ── -->
-    <aside class="doc-sidebar" id="docSidebar" aria-label="Tabla de contenidos">
-
-      <button class="doc-sidebar__mobile-toggle" id="sidebarToggle" aria-expanded="true"
-              aria-controls="docSidebar">
-        <span><i class="fa-solid fa-list-ul" style="color:var(--gold-400);margin-right:6px"></i>Contenido del Video</span>
-        <i class="fa-solid fa-chevron-up" id="sidebarToggleIcon" style="font-size:0.7rem;color:var(--gold-400)"></i>
-      </button>
-
-      <div class="doc-sidebar__label">
-        <i class="fa-solid fa-list-ul"></i>
-        Secciones del Video
-      </div>
-
-      <div class="doc-toc-chapter toc-open" id="toc-video">
-        <a href="#video-tutorial" class="toc-active">
-          <span class="toc-num">V</span>
-          Videotutorial
-        </a>
-        <ul class="doc-toc-section">
-          <li><a href="#reproductor-video">1. Video (15–20 min)</a></li>
-          <li><a href="#diagrama-clases-video">2. Diagrama de Clases</a></li>
-          <li><a href="#casos-uso-video">3. Diagrama de Casos de Uso</a></li>
-          <li><a href="#herramientas-video">4. Herramientas Utilizadas</a></li>
-        </ul>
-      </div>
-
-      <div class="doc-sidebar__divider"></div>
-
-      <a href="{{ url_for('home') }}" class="doc-sidebar__back">
-        <i class="fa-solid fa-arrow-left"></i>
-        Volver al Inicio
-      </a>
-
-    </aside>
-
-    <!-- ── CONTENIDO ── -->
-    <main class="doc-content" id="docContent">
-
-      <article class="doc-chapter" id="video-tutorial">
-
-        <div class="doc-chapter-header">
-          <div class="doc-chapter-eyebrow">
-            <i class="fa-solid fa-circle-play"></i>
-            Guía Audiovisual
-          </div>
-          <h2 class="doc-chapter-title">
-            <span class="doc-chapter-num">V.</span>
-            Videotutorial: Diagramas UML y Herramientas
-          </h2>
-          <div class="doc-chapter-rule"></div>
-        </div>
-
-        <div class="doc-body">
-
-          <h3 class="doc-h2" id="reproductor-video">
-            <span class="doc-num">1</span>
-            Videotutorial Completo (15 a 20 minutos)
-          </h3>
-
-          <p>En este videotutorial de entre 15 y 20 minutos explicamos cómo elaborar los diagramas orientados a objetos del sistema de Dulce Sabor, detallando el paso a paso y las herramientas empleadas para generarlos.</p>
-
-          <!-- Reemplaza TU_ID_DE_VIDEO por el ID real de tu video de YouTube -->
-<div class="doc-figure">
-  <div class="doc-figure__header">
-    <i class="fa-solid fa-video" aria-hidden="true"></i>
-    <span class="doc-figure__header-label">Videotutorial</span>
-    <span class="doc-figure__header-sub">Duración: 15 – 20 minutos</span>
-  </div>
-  <div class="doc-figure__img-wrap">
-    <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden;">
-      <iframe
-        src="https://youtu.be/Czf4tDQ-TSg"
-        title="Video Tutorial Diagramas UML para Dulce Sabor"
-        style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen>
-      </iframe>
-    </div>
-  </div>
-  <figcaption>
-    <strong>Video.</strong> Cómo realizar el Diagrama de Clases y el Diagrama de Casos de Uso, y herramientas utilizadas para generarlos.
-  </figcaption>
+  aria-label="Progreso de lectura" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+  <div class="doc-progress-bar__fill" id="docProgressFill"></div>
 </div>
 
-          <h3 class="doc-h2" id="diagrama-clases-video">
-            <span class="doc-num">2</span>
-            Cómo realizar el Diagrama de Clases
-          </h3>
-          <p>Mostramos cómo identificar las entidades del dominio de la panadería y pastelería, definir sus atributos y métodos, y establecer las relaciones y cardinalidades entre ellas.</p>
+<section id="inicio">
+  {% include 'partials/navbar.html' %}
+</section>
 
-          <h3 class="doc-h2" id="casos-uso-video">
-            <span class="doc-num">3</span>
-            Cómo realizar el Diagrama de Casos de Uso
-          </h3>
-          <p>Explicamos cómo delimitar los actores (Administrador, Cajero, Cliente) y las funcionalidades principales del sistema (registro de ventas, control de inventario, reportes y gestión de productos).</p>
+<div class="informe-hero">
+  <div class="informe-hero__glow" aria-hidden="true"></div>
+  <div class="informe-hero__content">
+    <div class="informe-hero__kicker">
+      <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
+      Videotutorial · Duración: 15 a 20 minutos · UMSA · 2026
+    </div>
+    <h1 class="informe-hero__title">
+      Video Tutorial —<br>
+      <em>Diagramas UML</em> para Dulce Sabor
+    </h1>
+    <p class="informe-hero__sub">
+      Cómo realizar el Diagrama de Clases y el Diagrama de Casos de Uso y qué herramientas se utilizaron
+    </p>
+    <div class="informe-hero__meta">
+      <span class="informe-meta-pill">
+        <i class="fa-solid fa-clock"></i>
+        15 – 20 min
+      </span>
+      <span class="informe-meta-pill">
+        <i class="fa-solid fa-diagram-project"></i>
+        Diagrama de Clases
+      </span>
+      <span class="informe-meta-pill">
+        <i class="fa-solid fa-users-gear"></i>
+        Diagrama de Casos de Uso
+      </span>
+    </div>
+  </div>
+</div>
 
-          <h3 class="doc-h2" id="herramientas-video">
-            <span class="doc-num">4</span>
-            Herramientas Utilizadas para Generar los Diagramas
-          </h3>
-          <div class="doc-callout doc-callout--gold">
-            <div class="doc-callout__icon"><i class="fa-solid fa-wrench"></i></div>
-            <div class="doc-callout__body">
-              <div class="doc-callout__title">Herramientas empleadas</div>
-              <p>Para generar los diagramas utilizamos <strong>diagrams.net</strong>, detallando en el video cómo configurar elementos y exportar los diagramas.</p>
-            </div>
-          </div>
+<div class="doc-layout">
 
-        </div>
-      </article>
+  <!-- ── SIDEBAR ── -->
+  <aside class="doc-sidebar" id="docSidebar" aria-label="Tabla de contenidos">
 
-    </main>
+    <button class="doc-sidebar__mobile-toggle" id="sidebarToggle" aria-expanded="true"
+    aria-controls="docSidebar">
+    <span><i class="fa-solid fa-list-ul" style="color:var(--gold-400);margin-right:6px"></i>Contenido del Video</span>
+    <i class="fa-solid fa-chevron-up" id="sidebarToggleIcon" style="font-size:0.7rem;color:var(--gold-400)"></i>
+  </button>
+
+  <div class="doc-sidebar__label">
+    <i class="fa-solid fa-list-ul"></i>
+    Secciones del Video
   </div>
 
-  <footer id="contacto">
-    <div class="footer-bottom">
-      <p class="footer-copy">© 2026 Panaderia y Pasteleria Dulce Sabor · Informe Técnico — Sistema Integral de Ventas · UMSA Carrera de Informática</p>
-      <p class="footer-badge">HECHO EN BOLIVIA 🇧🇴</p>
-    </div>
-  </footer>
+  <div class="doc-toc-chapter toc-open" id="toc-video">
+    <a href="#video-tutorial" class="toc-active">
+      <span class="toc-num">V</span>
+      Videotutorial
+    </a>
+    <ul class="doc-toc-section">
+      <li><a href="#reproductor-video">1. Video (15–20 min)</a></li>
+      <li><a href="#diagrama-clases-video">2. Diagrama de Clases</a></li>
+      <li><a href="#casos-uso-video">3. Diagrama de Casos de Uso</a></li>
+      <li><a href="#herramientas-video">4. Herramientas Utilizadas</a></li>
+    </ul>
+  </div>
 
-  <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
-  {% include 'partials/admin_popover.html' %}
+  <div class="doc-sidebar__divider"></div>
+
+  <a href="{{ url_for('home') }}" class="doc-sidebar__back">
+    <i class="fa-solid fa-arrow-left"></i>
+    Volver al Inicio
+  </a>
+
+</aside>
+
+<!-- ── CONTENIDO ── -->
+<main class="doc-content" id="docContent">
+
+  <article class="doc-chapter" id="video-tutorial">
+
+    <div class="doc-chapter-header">
+      <div class="doc-chapter-eyebrow">
+        <i class="fa-solid fa-circle-play"></i>
+        Guía Audiovisual
+      </div>
+      <h2 class="doc-chapter-title">
+        <span class="doc-chapter-num">V.</span>
+        Videotutorial: Diagramas UML y Herramientas
+      </h2>
+      <div class="doc-chapter-rule"></div>
+    </div>
+
+    <div class="doc-body">
+
+      <h3 class="doc-h2" id="reproductor-video">
+        <span class="doc-num">1</span>
+        Videotutorial Completo (15 a 20 minutos)
+      </h3>
+
+      <p>En este videotutorial de entre 15 y 20 minutos explicamos cómo elaborar los diagramas orientados a objetos del sistema de Dulce Sabor, detallando el paso a paso y las herramientas empleadas para generarlos.</p>
+
+      <!-- Reemplaza TU_ID_DE_VIDEO por el ID real de tu video de YouTube -->
+      <div class="doc-figure">
+        <div class="doc-figure__header">
+          <i class="fa-solid fa-video" aria-hidden="true"></i>
+          <span class="doc-figure__header-label">Videotutorial</span>
+          <span class="doc-figure__header-sub">Duración: 15 – 20 minutos</span>
+        </div>
+        <div class="doc-figure__img-wrap">
+          <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden;">
+            <iframe
+            src="https://www.youtube.com/embed/Czf4tDQ-TSg"
+            title="Video Tutorial Diagramas UML para Dulce Sabor"
+            style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+      <figcaption>
+        <strong>Video.</strong> Cómo realizar el Diagrama de Clases y el Diagrama de Casos de Uso, y herramientas utilizadas para generarlos.
+      </figcaption>
+    </div>
+
+    <h3 class="doc-h2" id="diagrama-clases-video">
+      <span class="doc-num">2</span>
+      Cómo realizar el Diagrama de Clases
+    </h3>
+    <p>Mostramos cómo identificar las entidades del dominio de la panadería y pastelería, definir sus atributos y métodos, y establecer las relaciones y cardinalidades entre ellas.</p>
+
+    <h3 class="doc-h2" id="casos-uso-video">
+      <span class="doc-num">3</span>
+      Cómo realizar el Diagrama de Casos de Uso
+    </h3>
+    <p>Explicamos cómo delimitar los actores (Administrador, Cajero, Cliente) y las funcionalidades principales del sistema (registro de ventas, control de inventario, reportes y gestión de productos).</p>
+
+    <h3 class="doc-h2" id="herramientas-video">
+      <span class="doc-num">4</span>
+      Herramientas Utilizadas para Generar los Diagramas
+    </h3>
+    <div class="doc-callout doc-callout--gold">
+      <div class="doc-callout__icon"><i class="fa-solid fa-wrench"></i></div>
+      <div class="doc-callout__body">
+        <div class="doc-callout__title">Herramientas empleadas</div>
+        <p>Para generar los diagramas utilizamos <strong>diagrams.net</strong>, detallando en el video cómo configurar elementos y exportar los diagramas.</p>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+</main>
+</div>
+
+<footer id="contacto">
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Panaderia y Pasteleria Dulce Sabor · Informe Técnico — Sistema Integral de Ventas · UMSA Carrera de Informática</p>
+    <p class="footer-badge">HECHO EN BOLIVIA 🇧🇴</p>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+{% include 'partials/admin_popover.html' %}
 </body>
 </html>
