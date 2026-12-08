@@ -128,6 +128,40 @@ def menu():
 def informe():
     return render_template("informe.html", titulo="Informe")
 
+
+@app.route("/marco-teorico")
+@app.route("/marco_teorico.html")
+def marco_teorico():
+    return render_template("marco_teorico.html", titulo="Marco Teórico")
+
+
+@app.route("/analisis-estructurado")
+@app.route("/analisis_estructurado.html")
+def analisis_estructurado():
+    return render_template("analisis_estructurado.html", titulo="Análisis Estructurado")
+
+
+@app.route("/orientado-objetos")
+@app.route("/orientado_objetos.html")
+def orientado_objetos():
+    return render_template("orientado_objetos.html", titulo="Orientado a Objetos")
+
+
+@app.route("/video")
+@app.route("/video.html")
+def video():
+    return render_template("video.html", titulo="Video Tutorial")
+
+
+@app.route("/contactos", methods=["GET", "POST"])
+@app.route("/contactos.html", methods=["GET", "POST"])
+def contactos():
+    enviado = False
+    if request.method == "POST":
+        # Aquí puedes procesar o guardar el mensaje en el futuro si lo deseas
+        enviado = True
+    return render_template("contactos.html", titulo="Contactos", enviado=enviado)
+
 # ─── RUTAS PROTEGIDAS (SOLO ADMINISTRADOR CON ACCESO 'Total') ───
 @app.route("/ventas.html")
 @solo_admin

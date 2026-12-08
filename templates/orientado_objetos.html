@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orientado a Objetos — Sistema Integral DULCE SABOR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"
+        integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body>
+
+  <div class="doc-progress-bar" id="docProgressBar" role="progressbar"
+       aria-label="Progreso de lectura" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+    <div class="doc-progress-bar__fill" id="docProgressFill"></div>
+  </div>
+
+  <section id="inicio">
+    {% include 'partials/navbar.html' %}
+  </section>
+
+  <div class="informe-hero">
+    <div class="informe-hero__glow" aria-hidden="true"></div>
+    <div class="informe-hero__content">
+      <div class="informe-hero__kicker">
+        <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+        Documento Académico · UMSA · Informática · 2026
+      </div>
+      <h1 class="informe-hero__title">
+        Análisis y Diseño Orientado a Objetos —<br>
+        <em>Gestión Comercial</em> de Panaderia Y Pasteleria Dulce Sabor
+      </h1>
+      <p class="informe-hero__sub">
+        Paradigma Orientado a Objetos · UML · Diagrama de Clases
+      </p>
+      <div class="informe-hero__meta">
+        <span class="informe-meta-pill">
+          <i class="fa-solid fa-university"></i>
+          Universidad Mayor de San Andrés
+        </span>
+        <span class="informe-meta-pill">
+          <i class="fa-solid fa-layer-group"></i>
+          Carrera de Informática
+        </span>
+        <span class="informe-meta-pill">
+          <i class="fa-solid fa-calendar-days"></i>
+          La Paz, Bolivia — 2026
+        </span>
+      </div>
+
+      <!-- AUTORES DEL PROYECTO -->
+      <div class="informe-autores">
+        <div class="informe-autores__label">
+          <i class="fa-solid fa-users"></i>
+          Equipo de Desarrollo
+        </div>
+        <div class="informe-autores__grid">
+          <div class="informe-autor-chip">
+            <span class="informe-autor-num">01</span>
+            Luis Daniel Álvarez Quispe
+          </div>
+          <div class="informe-autor-chip">
+            <span class="informe-autor-num">02</span>
+            Juan Carlos Caritas Rocha
+          </div>
+          <div class="informe-autor-chip">
+            <span class="informe-autor-num">03</span>
+            Cristhian Coarite Mamani
+          </div>
+          <div class="informe-autor-chip">
+            <span class="informe-autor-num">04</span>
+            Alejandro Angel Cruz Chacon
+          </div>
+          <div class="informe-autor-chip">
+            <span class="informe-autor-num">05</span>
+            Noelia Raquel Illanes Quilla
+          </div>
+          <div class="informe-autor-chip">
+            <span class="informe-autor-num">06</span>
+            Fernando Johsua Illanes Escobar
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="doc-sidebar" id="docSidebar" aria-label="Tabla de contenidos">
+
+      <button class="doc-sidebar__mobile-toggle" id="sidebarToggle" aria-expanded="true"
+              aria-controls="docSidebar">
+        <span><i class="fa-solid fa-list-ul" style="color:var(--gold-400);margin-right:6px"></i>Tabla de contenidos</span>
+        <i class="fa-solid fa-chevron-up" id="sidebarToggleIcon" style="font-size:0.7rem;color:var(--gold-400)"></i>
+      </button>
+
+      <div class="doc-sidebar__label">
+        <i class="fa-solid fa-list-ul"></i>
+        Orientado a Objetos
+      </div>
+
+      <div class="doc-toc-chapter toc-open" id="toc-ch3">
+        <a href="#modelo-objetos" class="toc-active">
+          <span class="toc-num">OO</span>
+          Análisis OO
+        </a>
+        <ul class="doc-toc-section">
+          <li><a href="#paradigma-oo">1. Paradigma OO</a></li>
+          <li><a href="#clases-oo">2. Diagrama de Clases</a></li>
+          <li><a href="#estructura-dominio">3. Estructura del Dominio</a></li>
+        </ul>
+      </div>
+
+      <div class="doc-sidebar__divider"></div>
+
+      <a href="{{ url_for('home') }}" class="doc-sidebar__back">
+        <i class="fa-solid fa-arrow-left"></i>
+        Volver al Inicio
+      </a>
+
+    </aside>
+
+    <!-- ── CONTENIDO ── -->
+    <main class="doc-content" id="docContent">
+
+      <article class="doc-chapter" id="modelo-objetos">
+
+        <div class="doc-chapter-header">
+          <div class="doc-chapter-eyebrow">
+            <i class="fa-solid fa-diagram-project"></i>
+            Orientado a Objetos
+          </div>
+          <h2 class="doc-chapter-title">
+            <span class="doc-chapter-num">OO.</span>
+            Análisis y Diseño Orientado a Objetos
+          </h2>
+          <div class="doc-chapter-rule"></div>
+        </div>
+
+        <div class="doc-body">
+
+          <h3 class="cap3-h2" id="paradigma-oo"><span class="num-badge">1</span>Introducción al Paradigma Orientado a Objetos</h3>
+          <div class="cap3-body">
+            <p>El análisis y diseño orientado a objetos (AOO/DOO) es un paradigma de ingeniería de software que modela los sistemas de información como conjuntos de objetos que encapsulan datos (atributos) y comportamiento (métodos).</p>
+            <p>En el contexto de la Panadería y Pastelería Dulce Sabor, este enfoque permite representar los elementos operativos del negocio —como productos, categorías, ventas, compras, movimientos de inventario, clientes, proveedores y usuarios— como entidades cohesivas con responsabilidades bien definidas. Al separar el estado interno de cada objeto de las operaciones que lo modifican, se facilita el mantenimiento, la trazabilidad de las reglas de negocio y la transición hacia la implementación del sistema.</p>
+            <p>El Lenguaje Unificado de Modelado (UML) proporciona la notación estándar para plasmar estas abstracciones de manera clara y verificable tanto para el equipo de desarrollo como para la validación funcional del proyecto.</p>
+          </div>
+
+          <div class="cap3-divider" aria-hidden="true"></div>
+
+          <h3 class="cap3-h2" id="clases-oo"><span class="num-badge">2</span>Diagrama de Clases</h3>
+          <div class="cap3-body">
+            <p>El Diagrama de Clases define la estructura estática del sistema, mostrando las clases principales, sus atributos, sus métodos y las relaciones estructurales y de herencia que las conectan.</p>
+            <p>A diferencia de los diagramas de flujo de datos que enfatizan el recorrido de la información entre procesos, el modelo de clases organiza las responsabilidades alrededor de las entidades del dominio comercial y de inventario de Dulce Sabor.</p>
+          </div>
+
+          <figure class="cap3-figure" aria-label="Figura 7 — Diagrama de Clases del Sistema">
+            <div class="cap3-figure-header">
+              <i class="fa-solid fa-cogs" aria-hidden="true"></i>
+              <span class="cap3-figure-header-label">Figura 7</span>
+              <span class="doc-figure__header-sub">Modelo UML · Elaboración propia (2026)</span>
+            </div>
+            <div class="cap3-figure-img-wrap">
+              <img src="{{ url_for('static', filename='img/DiagramaDeClases.jpeg') }}" alt="Diagrama de Clases" loading="lazy">
+            </div>
+            <figcaption>
+              <strong>Figura 7.</strong> Diagrama de Clases del Sistema de Gestión de Ventas e Inventario — Dulce Sabor.
+            </figcaption>
+          </figure>
+
+          <div class="cap3-divider" aria-hidden="true"></div>
+
+          <h3 class="cap3-h2" id="estructura-dominio"><span class="num-badge">3</span>Estructura del Dominio y Responsabilidades</h3>
+          <div class="cap3-body">
+            <p>A partir del Diagrama de Clases (Figura 7), las entidades del sistema se organizan en grupos funcionales que cubren la operación diaria de la panadería y pastelería:</p>
+            
+            <ul>
+              <li><strong>Usuarios y control de acceso:</strong> La clase <code>Usuario</code> centraliza los datos de identidad, credenciales, rol y estado, junto con operaciones de autenticación (<code>iniciarSesion()</code>, <code>cerrarSesion()</code>, <code>validarPermisos()</code>). A partir de ella se especializan roles operativos como <code>Cajero</code> (enfocado en registrar ventas y emitir comprobantes) y <code>Administrador</code> (enfocado en gestionar productos, inventario y reportes).</li>
+              <li><strong>Catálogo y control de existencias:</strong> <code>Categoria</code> agrupa los productos por tipo, mientras que <code>Producto</code> concentra información clave como precio de venta, stock actual, stock mínimo, fecha de vencimiento y estado, apoyándose en operaciones como <code>consultarStock()</code> y <code>verificarStockMinimo()</code>.</li>
+              <li><strong>Ventas y clientes:</strong> <code>Cliente</code> almacena los datos de identificación y contacto para el registro de operaciones, vinculándose con <code>Venta</code> y <code>DetalleVenta</code> para calcular totales, registrar métodos de pago y desglosar los productos vendidos.</li>
+              <li><strong>Compras, proveedores e inventario:</strong> <code>Proveedor</code> respalda el abastecimiento mediante <code>Compra</code> y <code>DetalleCompra</code>, mientras que <code>MovimientoInventario</code> deja registro de entradas, salidas, mermas y ajustes que actualizan la disponibilidad real de cada producto.</li>
+            </ul>
+
+            <div class="doc-callout doc-callout--gold">
+              <div class="doc-callout__icon"><i class="fa-solid fa-lightbulb"></i></div>
+              <div class="doc-callout__body">
+                <div class="doc-callout__title">Coherencia entre análisis estructurado y orientado a objetos</div>
+                <p>Las clases y operaciones modeladas en este capítulo corresponden directamente a los procesos, almacenes de datos y eventos definidos en el Análisis Estructurado, asegurando continuidad entre la especificación funcional y la arquitectura del sistema.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+  <footer id="contacto">
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Panaderia y Pasteleria Dulce Sabor · Informe Técnico — Sistema Integral de Ventas · UMSA Carrera de Informática</p>
+      <p class="footer-badge">HECHO EN BOLIVIA 🇧🇴</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+  {% include 'partials/admin_popover.html' %}
+</body>
+</html>

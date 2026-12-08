@@ -3347,3 +3347,291 @@ section#inicio {
   transform: none;
 }
 /**/
+
+
+/* ─── FIX NAVBAR Y PANELES SIN CLIC (SOBRESCRITURA FINAL) ─── */
+#inicio header .contenido-header {
+  justify-content: space-between;
+  padding: 0 1.25rem;
+  gap: 0.75rem;
+}
+
+#inicio header .logo h1 {
+  font-size: 0.98rem;
+  letter-spacing: 0.04em;
+}
+
+#inicio header nav ul.nav-lista {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+#inicio header nav ul.nav-lista > li.nav-item {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Botón principal de cada ítem: en una sola fila limpia */
+#inicio header nav ul.nav-lista > li.nav-item > a.nav-trigger {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 0.4rem !important;
+  padding: 0.35rem 0.65rem !important;
+  min-height: 44px;
+  white-space: normal !important;
+  text-align: left;
+  line-height: 1.15;
+}
+
+#inicio header nav ul.nav-lista > li.nav-item > a.nav-trigger i {
+  display: inline-block;
+  font-size: 0.7rem;
+}
+
+/* Panel desplegable: oculto por defecto y siempre en columna */
+#inicio header nav ul.nav-lista > li.nav-item .nav-panel {
+  display: none;
+  flex-direction: column;
+  align-items: stretch;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: auto;
+  width: 250px;
+  max-width: 90vw;
+  padding: 0.85rem 1rem;
+  background: #1b1812;
+  border: 1px solid rgba(212, 163, 52, 0.3);
+  border-radius: var(--radius-md);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+  z-index: 9010;
+  text-transform: none;
+}
+
+/* Si el ítem está cerca del borde derecho, ancla el panel hacia la izquierda para no salirse */
+#inicio header nav ul.nav-lista > li.nav-item:nth-last-child(-n+3) .nav-panel {
+  left: auto;
+  right: 0;
+}
+
+/* Puente invisible para mover el cursor del botón al panel sin que se cierre */
+#inicio header nav ul.nav-lista > li.nav-item .nav-panel::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
+/* Aparece sin dar clic al pasar el cursor o enfocar */
+#inicio header nav ul.nav-lista > li.nav-item.has-mega:hover > .nav-panel,
+#inicio header nav ul.nav-lista > li.nav-item.has-mega:focus-within > .nav-panel {
+  display: flex;
+}
+
+/* Sublista dentro del panel: siempre vertical y legible */
+#inicio header nav ul.nav-lista .nav-panel .nav-sublist {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 0.2rem !important;
+  margin-top: 0.35rem;
+}
+
+#inicio header nav ul.nav-lista .nav-panel .nav-sublist li {
+  width: 100%;
+}
+
+#inicio header nav ul.nav-lista .nav-panel .nav-sublist li a {
+  display: block !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  width: 100%;
+  padding: 0.42rem 0.6rem !important;
+  font-size: 0.78rem !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  white-space: normal !important;
+  text-align: left !important;
+  color: var(--text-primary) !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+#inicio header nav ul.nav-lista .nav-panel .nav-sublist li a:hover {
+  background: rgba(212, 163, 52, 0.14) !important;
+  color: var(--gold-400) !important;
+}
+
+/* Ajuste de ancho en pantallas medianas para que entren todos los ítems */
+@media (max-width: 1180px) {
+  #inicio header nav ul.nav-lista > li.nav-item > a.nav-trigger {
+    padding: 0.4rem 0.48rem !important;
+    font-size: 0.68rem !important;
+  }
+}
+
+
+
+/* ─── AJUSTE COMPACTO CUANDO EL ADMIN INICIA SESIÓN ─── */
+#inicio header .contenido-header {
+  max-width: 100%;
+  padding: 0 1rem;
+  gap: 0.5rem;
+}
+
+#inicio header .logo h1 {
+  font-size: 0.92rem;
+  letter-spacing: 0.03em;
+}
+
+#inicio header nav ul.nav-lista {
+  gap: 0.15rem;
+}
+
+#inicio header nav ul.nav-lista > li.nav-item > a.nav-trigger {
+  padding: 0.35rem 0.5rem !important;
+  font-size: 0.68rem !important;
+  gap: 0.3rem !important;
+}
+
+/* Compactar el botón del perfil del usuario (C CMENDOZA) */
+#inicio header nav ul.nav-lista > li.user-menu-wrapper > a.user-menu-trigger {
+  padding: 0.3rem 0.55rem !important;
+  gap: 0.4rem !important;
+}
+
+.user-avatar-badge {
+  width: 24px;
+  height: 24px;
+  font-size: 0.72rem;
+}
+
+/* Asegurar que la tarjeta de usuario y el menú de Operaciones no se corten a la derecha */
+#operaciones-dropdown,
+#user-dropdown {
+  right: 0;
+  left: auto;
+}
+
+
+
+.doc-body ul li,
+.cap3-body ul li {
+  display: block !important;
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.doc-body ul li::before,
+.cap3-body ul li::before {
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+}
+
+
+
+.pillars-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  width: 100%;
+  max-width: 440px;
+}
+
+.pillar-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.pillar-item:hover {
+  border-color: rgba(212, 175, 55, 0.48);
+  transform: translateX(4px);
+}
+
+.pillar-icon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--gold-400, #d4af37);
+  font-size: 1.1rem;
+}
+
+.pillar-content h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f5f0e6;
+}
+
+.pillar-content p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: rgba(245, 240, 230, 0.75);
+}
+
+
+
+
+/* 1. Más aire arriba y abajo de la sección */
+#especialidades-presentacion,
+#propuesta-dulce-sabor {
+  padding: 3rem 2rem;
+}
+
+/* 2. Más separación horizontal entre columnas y la línea divisoria */
+.video-inner {
+  gap: 3rem;
+}
+
+/* 3. Empujar un poco hacia la derecha la columna de tarjetas */
+.pillars-stack {
+  margin-left: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  #especialidades-presentacion,
+  #propuesta-dulce-sabor {
+    padding: 4rem 1.25rem;
+  }
+
+  .video-inner {
+    gap: 2rem;
+  }
+
+  .pillars-stack {
+    margin-left: 0;
+  }
+}
+
+
+.seccion-divider-h {
+  width: 100%;
+  max-width: 1100px;
+  height: 1px;
+  margin: 0 auto;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(212, 175, 55, 0.45) 20%,
+    rgba(212, 175, 55, 0.45) 80%,
+    transparent
+  );
+}
